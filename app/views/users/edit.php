@@ -14,8 +14,8 @@
                     <input type="text" class="form-control bg-light" value="<?= htmlspecialchars($user['username']) ?>" disabled>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Mật khẩu mới (Để trống nếu không đổi)</label>
-                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu mới nếu muốn thay đổi">
+                    <label class="form-label">Mật khẩu mới (Tối thiểu 6 ký tự, để trống nếu không đổi)</label>
+                    <input type="password" name="password" class="form-control" minlength="6" placeholder="Nhập mật khẩu mới nếu muốn thay đổi">
                 </div>
                 <div class="mb-4">
                     <label class="form-label">Vai trò</label>

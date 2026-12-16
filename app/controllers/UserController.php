@@ -28,12 +28,14 @@ class UserController {
     public function create() {
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $username = trim($_POST['username']);
-            $password = trim($_POST['password']);
-            $role     = trim($_POST['role']);
+            $username = trim($_POST['username'] ?? '');
+            $password = trim($_POST['password'] ?? '');
+            $role     = trim($_POST['role'] ?? '');
 
-            if ($username === '' || $password === '') {
-                $error = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!";
+            if (!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $username)) {
+                $error = "Tên đăng nhập từ 3–50 ký tự (chữ, số, _, ., -)!";
+            } elseif (strlen($password) < 6) {
+                $error = "Mật khẩu phải có ít nhất 6 ký tự!";
             } elseif (!in_array($role, ['admin', 'user'], true)) {
                 $error = "Vai trò không hợp lệ!";
             } elseif ($this->userModel->findByUsername($username)) {
@@ -42,9 +44,8 @@ class UserController {
                 if ($this->userModel->create($username, $password, $role)) {
                     header("Location: index.php?action=users");
                     exit();
-                } else {
-                    $error = "Thêm mới người dùng thất bại!";
                 }
+                $error = "Thêm mới người dùng thất bại!";
             }
         }
         require_once __DIR__ . '/../views/users/create.php';
@@ -58,10 +59,12 @@ class UserController {
         }
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $password = trim($_POST['password']);
-            $role     = trim($_POST['role']);
+            $password = trim($_POST['password'] ?? '');
+            $role     = trim($_POST['role'] ?? '');
 
-            if (!in_array($role, ['admin', 'user'], true)) {
+            if ($password !== '' && strlen($password) < 6) {
+                $error = "Mật khẩu mới phải có ít nhất 6 ký tự!";
+            } elseif (!in_array($role, ['admin', 'user'], true)) {
                 $error = "Vai trò không hợp lệ!";
             } elseif ($this->userModel->update($id, $role, $password)) {
                 if ($id === $_SESSION['user']['username']) {
@@ -72,6 +75,7 @@ class UserController {
             } else {
                 $error = "Cập nhật người dùng thất bại!";
             }
+            $user['role'] = $role;
         }
         require_once __DIR__ . '/../views/users/edit.php';
     }

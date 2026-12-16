@@ -32,22 +32,21 @@ class MajorController {
         $this->requireAdmin();
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $major_code = strtoupper(trim($_POST['major_code']));
-            $major_name = trim($_POST['major_name']);
+            $major_code = strtoupper(trim($_POST['major_code'] ?? ''));
+            $major_name = trim($_POST['major_name'] ?? '');
 
-            if ($major_code === '' || $major_name === '') {
-                $error = "Vui lòng nhập đầy đủ mã ngành và tên ngành!";
-            } elseif (strlen($major_code) > 5) {
-                $error = "Mã ngành tối đa 5 ký tự!";
+            if ($major_code === '' || !preg_match('/^[A-Z0-9]{1,5}$/', $major_code)) {
+                $error = "Mã ngành chỉ gồm chữ cái và số (1–5 ký tự)!";
+            } elseif ($major_name === '' || mb_strlen($major_name, 'UTF-8') > 100) {
+                $error = "Tên ngành không được để trống và tối đa 100 ký tự!";
             } elseif ($this->majorModel->findById($major_code)) {
                 $error = "Mã ngành này đã tồn tại!";
             } else {
                 if ($this->majorModel->create($major_code, $major_name)) {
                     header("Location: index.php?action=majors");
                     exit();
-                } else {
-                    $error = "Thêm mới ngành đào tạo thất bại!";
                 }
+                $error = "Thêm mới ngành đào tạo thất bại!";
             }
         }
         require_once __DIR__ . '/../views/majors/create.php';
@@ -62,9 +61,10 @@ class MajorController {
         }
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $major_name = trim($_POST['major_name']);
-            if ($major_name === '') {
-                $error = "Vui lòng nhập tên ngành đào tạo!";
+            $major_name = trim($_POST['major_name'] ?? '');
+            $major['major_name'] = $major_name;
+            if ($major_name === '' || mb_strlen($major_name, 'UTF-8') > 100) {
+                $error = "Tên ngành không được để trống và tối đa 100 ký tự!";
             } elseif ($this->majorModel->update($id, $major_name)) {
                 header("Location: index.php?action=majors");
                 exit();

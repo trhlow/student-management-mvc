@@ -15,15 +15,15 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Họ và Tên</label>
-                    <input type="text" name="fullname" class="form-control" value="<?= htmlspecialchars($student->fullname) ?>" required>
+                    <input type="text" name="fullname" class="form-control" maxlength="100" value="<?= htmlspecialchars($student->fullname) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($student->email) ?>" required>
+                    <input type="email" name="email" class="form-control" maxlength="100" value="<?= htmlspecialchars($student->email) ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Số điện thoại</label>
-                    <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($student->phone) ?>" required>
+                    <input type="tel" name="phone" class="form-control" maxlength="15" pattern="0[0-9]{9,10}" title="Bắt đầu bằng số 0 và gồm 10–11 chữ số" value="<?= htmlspecialchars($student->phone) ?>" required>
                 </div>
                 <div class="mb-4">
                     <label class="form-label">Chuyển sang Lớp học</label>

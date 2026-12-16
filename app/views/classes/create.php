@@ -11,11 +11,11 @@
             <form method="POST" action="index.php?action=class-create">
                 <div class="mb-3">
                     <label class="form-label">Mã lớp</label>
-                    <input type="text" name="class_code" class="form-control" placeholder="Ví dụ: DA23TTA" maxlength="15" required>
+                    <input type="text" name="class_code" class="form-control" placeholder="Ví dụ: DA23TTA" maxlength="15" pattern="[A-Za-z0-9_-]{1,15}" title="Chỉ gồm chữ, số, dấu - hoặc _, tối đa 15 ký tự" value="<?= htmlspecialchars($_POST['class_code'] ?? '') ?>" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Tên lớp</label>
-                    <input type="text" name="class_name" class="form-control" placeholder="Ví dụ: Đại học Công nghệ thông tin A 2023" maxlength="100" required>
+                    <input type="text" name="class_name" class="form-control" placeholder="Ví dụ: Đại học Công nghệ thông tin A 2023" maxlength="100" value="<?= htmlspecialchars($_POST['class_name'] ?? '') ?>" required>
                 </div>
                 <div class="mb-4">
                     <label class="form-label">Ngành đào tạo</label>

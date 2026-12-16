@@ -26,6 +26,19 @@ class ClassController {
         }
     }
 
+    private function validateClassData($class_name, $major_code) {
+        if ($class_name === '' || $major_code === '') {
+            return "Vui lòng nhập đầy đủ thông tin lớp học!";
+        }
+        if (mb_strlen($class_name, 'UTF-8') > 100) {
+            return "Tên lớp tối đa 100 ký tự!";
+        }
+        if (!$this->majorModel->findById($major_code)) {
+            return "Ngành đào tạo được chọn không tồn tại!";
+        }
+        return '';
+    }
+
     public function index() {
         $classes = $this->classModel->all();
         require_once __DIR__ . '/../views/classes/index.php';
@@ -35,19 +48,21 @@ class ClassController {
         $this->requireAdmin();
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $class_code = strtoupper(trim($_POST['class_code']));
-            $class_name = trim($_POST['class_name']);
-            $major_code = trim($_POST['major_code']);
+            $class_code = strtoupper(trim($_POST['class_code'] ?? ''));
+            $class_name = trim($_POST['class_name'] ?? '');
+            $major_code = trim($_POST['major_code'] ?? '');
 
-            if ($class_code === '' || $class_name === '' || $major_code === '') {
-                $error = "Vui lòng nhập đầy đủ thông tin lớp học!";
+            if ($class_code === '' || !preg_match('/^[A-Z0-9_-]{1,15}$/', $class_code)) {
+                $error = "Mã lớp chỉ gồm chữ, số, dấu gạch ngang/dưới (1–15 ký tự)!";
             } elseif ($this->classModel->findById($class_code)) {
                 $error = "Mã lớp này đã tồn tại!";
             } else {
-                if ($this->classModel->create($class_code, $class_name, $major_code)) {
-                    header("Location: index.php?action=classes");
-                    exit();
-                } else {
+                $error = $this->validateClassData($class_name, $major_code);
+                if ($error === '') {
+                    if ($this->classModel->create($class_code, $class_name, $major_code)) {
+                        header("Location: index.php?action=classes");
+                        exit();
+                    }
                     $error = "Thêm mới lớp học thất bại!";
                 }
             }
@@ -65,15 +80,18 @@ class ClassController {
         }
         $error = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $class_name = trim($_POST['class_name']);
-            $major_code = trim($_POST['major_code']);
+            $class_name = trim($_POST['class_name'] ?? '');
+            $major_code = trim($_POST['major_code'] ?? '');
 
-            if ($class_name === '' || $major_code === '') {
-                $error = "Vui lòng nhập đầy đủ thông tin lớp học!";
-            } elseif ($this->classModel->update($id, $class_name, $major_code)) {
-                header("Location: index.php?action=classes");
-                exit();
-            } else {
+            $error = $this->validateClassData($class_name, $major_code);
+            $class['class_name'] = $class_name;
+            $class['major_code'] = $major_code;
+
+            if ($error === '') {
+                if ($this->classModel->update($id, $class_name, $major_code)) {
+                    header("Location: index.php?action=classes");
+                    exit();
+                }
                 $error = "Cập nhật lớp học thất bại!";
             }
         }

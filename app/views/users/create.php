@@ -11,11 +11,11 @@
             <form method="POST" action="index.php?action=user-create">
                 <div class="mb-3">
                     <label class="form-label">Tên đăng nhập</label>
-                    <input type="text" name="username" class="form-control" maxlength="50" required>
+                    <input type="text" name="username" class="form-control" minlength="3" maxlength="50" pattern="[A-Za-z0-9_.-]{3,50}" title="Từ 3–50 ký tự (chữ, số, _, ., -)" value="<?= htmlspecialchars($_POST['username'] ?? '') ?>" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Mật khẩu</label>
-                    <input type="password" name="password" class="form-control" required>
+                    <label class="form-label">Mật khẩu (tối thiểu 6 ký tự)</label>
+                    <input type="password" name="password" class="form-control" minlength="6" required>
                 </div>
                 <div class="mb-4">
                     <label class="form-label">Vai trò</label>
