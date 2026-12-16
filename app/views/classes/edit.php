@@ -1,8 +1,8 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-<div class="col-lg-7 mx-auto">
+<div class="app-form-container">
     <div class="app-card">
         <div class="card-header bg-white">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square text-warning me-2"></i>CẬP NHẬT THÔNG TIN LỚP HỌC</h5>
+            <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square text-warning me-2"></i>Cập nhật thông tin Lớp học</h5>
         </div>
         <div class="card-body">
             <?php if (!empty($error)): ?>

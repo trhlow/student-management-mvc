@@ -1,8 +1,8 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-<div class="col-lg-7 mx-auto">
+<div class="app-form-container">
     <div class="app-card">
         <div class="card-header bg-white d-flex align-items-center justify-content-between">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-person-vcard text-primary me-2"></i>THÔNG TIN CHI TIẾT SINH VIÊN</h5>
+            <h5 class="mb-0 fw-bold"><i class="bi bi-person-vcard text-primary me-2"></i>Thông tin chi tiết Sinh viên</h5>
         </div>
         <div class="card-body">
             <table class="table table-bordered align-middle mb-4">
